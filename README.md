@@ -42,6 +42,13 @@ Para elevar o nível da aplicação, o projeto foi estruturado seguindo o princ�
 
 ## 📚 O Que Aprendi
 ```
-"O curso foi uma experiência extremamente enriquecedora. Pude aperfeiçoar minhas habilidades no Front-End e compreender com clareza como a lógica do Back-End se integra e potencializa a interface, construindo um sistema dinâmico, inteligente e robusto da forma como ele deve ser."
+"O curso foi uma experiência extremamente enriquecedora.
+Pude aperfeiçoar minhas habilidades no Front-End
+e compreender com clareza como a lógica do Back-End se integra
+e potencializa a interface, construindo um sistema dinâmico,
+inteligente e robusto da forma como ele deve ser."
 
-Este projeto foi fundamental para consolidar o entendimento de que um bom Front-End vai muito além de telas bonitas; trata-se de organizar o fluxo de dados, garantir a tipagem correta com TypeScript e isolar lógicas complexas para tornar a aplicação sustentável a longo prazo.
+Este projeto foi fundamental para consolidar o entendimento
+de que um bom Front-End vai muito além de telas bonitas;
+trata-se de organizar o fluxo de dados, garantir a tipagem correta com
+TypeScript e isolar lógicas complexas para tornar a aplicação sustentável a longo prazo.
