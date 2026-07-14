@@ -1,6 +1,6 @@
 # 🚀 Planej.ai - Seu Educador Financeiro Inteligente
 
-![Preview da Aplicação](./src/assets/imagem.webp) <!-- Atualize com o caminho de um print da tela inteira, se desejar -->
+![Preview da Aplicação](imagem.png) <!-- Atualize com o caminho de um print da tela inteira, se desejar -->
 
 O **Planej.ai** é uma aplicação web de planejamento financeiro pessoal focada em transformar dados preenchidos pelo usuário (renda, gastos e objetivos) em insights úteis, claros e personalizados utilizando IA Generativa.
 
