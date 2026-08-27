@@ -1,4 +1,4 @@
-# 🚀 Planej.ai - Seu Educador Financeiro Inteligente
+# Planej.ai - Seu Educador Financeiro Inteligente
 
 ![Preview da Aplicação](imagem.png) <!-- Atualize com o caminho de um print da tela inteira, se desejar -->
 
@@ -8,7 +8,7 @@ Este projeto foi desenvolvido como resolução do desafio **"Desenvolvendo Seu E
 
 ---
 
-## 🎯 O Desafio
+## O Desafio
 
 O objetivo principal do desafio foi construir uma aplicação Front-End moderna que consiga receber informações de uma simulação financeira e gerar um diagnóstico com sugestões e ideias práticas de planejamento. 
 
@@ -16,7 +16,7 @@ Como melhoria e evolução do projeto base, optei por focar em **Arquitetura de 
 
 ---
 
-## 🛠️ Tecnologias e Ferramentas Utilizadas
+## Tecnologias e Ferramentas Utilizadas
 
 *   **React** (com Vite)
 *   **TypeScript** (Tipagem forte para contratos de dados seguros)
@@ -25,7 +25,7 @@ Como melhoria e evolução do projeto base, optei por focar em **Arquitetura de 
 
 ---
 
-## 🧠 Arquitetura e Decisões Técnicas (Diferenciais)
+## Arquitetura e Decisões Técnicas (Diferenciais)
 
 Para elevar o nível da aplicação, o projeto foi estruturado seguindo o princípio de *Separation of Concerns* (Separação de Responsabilidades):
 
@@ -40,7 +40,7 @@ Para elevar o nível da aplicação, o projeto foi estruturado seguindo o princ�
 
 ---
 
-## 📚 O Que Aprendi
+## O Que Aprendi
 ```
 "O curso foi uma experiência extremamente enriquecedora.
 Pude aperfeiçoar minhas habilidades no Front-End
