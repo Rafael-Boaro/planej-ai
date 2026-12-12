@@ -1,54 +1,76 @@
-# Planej.ai - Seu Educador Financeiro Inteligente
+# Planej.ai - Educador Financeiro Inteligente
 
-![Preview da Aplicação](imagem.png) <!-- Atualize com o caminho de um print da tela inteira, se desejar -->
+Aplicação web em React que recebe renda, gastos e objetivo do usuário e exibe um diagnóstico em cartões de insights. Resolução do desafio "Desenvolvendo Seu Educador Financeiro Inteligente Com React E IA Generativa" do Santander Bootcamp (DIO), com foco em arquitetura de componentes.
 
-O **Planej.ai** é uma aplicação web de planejamento financeiro pessoal focada em transformar dados preenchidos pelo usuário (renda, gastos e objetivos) em insights úteis, claros e personalizados utilizando IA Generativa.
+![Preview da aplicação](imagem.png)
 
-Este projeto foi desenvolvido como resolução do desafio **"Desenvolvendo Seu Educador Financeiro Inteligente Com React E IA Generativa"**, proposto no Santander Bootcamp através da plataforma DIO (Digital Innovation One).
+## Contexto e Problema
 
----
+O desafio propõe uma interface em que o usuário informa uma simulação financeira (renda, gastos e meta) e recebe sugestões práticas de planejamento geradas por IA generativa. Sobre o projeto base, o foco desta versão foi a organização do front-end: separar a lógica de carregamento e erro da lógica de apresentação, para que a tela principal não fique cheia de condicionais.
 
-## O Desafio
+## Solução Proposta
 
-O objetivo principal do desafio foi construir uma aplicação Front-End moderna que consiga receber informações de uma simulação financeira e gerar um diagnóstico com sugestões e ideias práticas de planejamento. 
-
-Como melhoria e evolução do projeto base, optei por focar em **Arquitetura de Software e Boas Práticas**, implementando conceitos avançados de React para criar uma base de código escalável, limpa e de fácil manutenção.
-
----
-
-## Tecnologias e Ferramentas Utilizadas
-
-*   **React** (com Vite)
-*   **TypeScript** (Tipagem forte para contratos de dados seguros)
-*   **Tailwind CSS v4** (Estilização utilitária moderna e responsiva)
-*   **Integração com IA** (Estrutura de serviços pronta para consumir a API do Google Gemini)
-
----
-
-## Arquitetura e Decisões Técnicas (Diferenciais)
-
-Para elevar o nível da aplicação, o projeto foi estruturado seguindo o princípio de *Separation of Concerns* (Separação de Responsabilidades):
-
-1.  **Higher-Order Components (HOCs):** 
-    Implementação do `withAsyncFeedback`, um HOC inteligente responsável por encapsular componentes de lista e gerenciar automaticamente os estados de *Loading* e *Error*. Isso eliminou a repetição de lógica condicional na árvore de renderização principal.
-2.  **Componentes Apresentacionais (Dumb Components):** 
-    Criação do `InsightCard`, um componente puro que apenas recebe as `props` de dados da IA e as renderiza na interface, garantindo alta reutilização.
-3.  **Renderização Dinâmica com `.map()`:** 
-    Transformação eficiente do array de insights gerado pela IA em elementos visuais dinâmicos.
-4.  **Design System Modular:** 
-    Layout totalmente responsivo construído com Tailwind v4, incluindo *cards* personalizados, tipografia e crachá de identificação de autor.
-
----
-
-## O Que Aprendi
+```text
+Formulário (renda, gastos, objetivo)
+  -> generateFinancialInsights(data)   [src/services/geminiService.ts]
+  -> lista de FinancialInsight (economy | investment | warning)
+  -> InsightsList envolvido por withAsyncFeedback (loading e erro)
+  -> InsightCard (um cartão por insight)
 ```
-"O curso foi uma experiência extremamente enriquecedora.
-Pude aperfeiçoar minhas habilidades no Front-End
-e compreender com clareza como a lógica do Back-End se integra
-e potencializa a interface, construindo um sistema dinâmico,
-inteligente e robusto da forma como ele deve ser."
 
-Este projeto foi fundamental para consolidar o entendimento
-de que um bom Front-End vai muito além de telas bonitas;
-trata-se de organizar o fluxo de dados, garantir a tipagem correta com
-TypeScript e isolar lógicas complexas para tornar a aplicação sustentável a longo prazo.
+Estado atual do serviço de IA: `generateFinancialInsights` é uma **simulação**. Ela aguarda 2 segundos e devolve três insights a partir de textos fixos que interpolam os valores informados. Não há chamada real à API do Gemini nem chave de API no projeto; o ponto de integração está isolado nessa função.
+
+## Problemas Resolvidos e Desafios Técnicos
+
+| Problema ou Desafio | Solução Adotada | Resultado / Benefício |
+|---|---|---|
+| Lógica repetida de loading e erro na árvore de renderização | HOC `withAsyncFeedback`, que envolve a lista e renderiza spinner ou mensagem de erro | Tela principal sem condicionais de estado assíncrono |
+| Contrato entre interface e resposta da IA | Tipos em `types/finance.ts` (`FinancialInsight`, `SimulationFormData`, `AsyncStateProps`) | Troca do mock por uma API real sem alterar os componentes |
+| Reutilização na exibição dos insights | `InsightCard` apresentacional, que só recebe props, e lista gerada com `.map()` | Cartões consistentes para as categorias `economy`, `investment` e `warning` |
+
+## Funcionalidades
+
+- Formulário de simulação financeira (renda, gastos e objetivo), com campos obrigatórios.
+- Geração de insights com latência simulada de 2 segundos.
+- Estados de carregamento e de erro tratados pelo HOC, com mensagem amigável em caso de falha.
+- Cartões de insight por categoria e cartão de perfil do autor.
+
+## Arquitetura e Tecnologias
+
+| Camada | Tecnologia | Papel na Solução |
+|---|---|---|
+| Interface | React 19 | Componentes e estado do formulário |
+| Linguagem | TypeScript | Tipagem dos contratos de dados |
+| Build | Vite | Servidor de desenvolvimento e build |
+| Estilo | Tailwind CSS 4 | Layout responsivo |
+| Qualidade | oxlint | Verificação estática do código |
+
+## Decisões Técnicas e Trade-offs
+
+- **HOC em vez de condicionais no componente principal.** Concentra loading e erro em um ponto, ao custo de uma camada a mais de abstração.
+- **Serviço de IA isolado e simulado.** Permite desenvolver e demonstrar o fluxo de interface sem depender de chave, cota ou rede. Em contrapartida, o aplicativo ainda não produz análise real.
+
+## Instalação e Execução
+
+O aplicativo fica em `Projeto-react-santander/App-dio-st`.
+
+```bash
+git clone https://github.com/Rafael-Boaro/planej-ai.git
+cd planej-ai/Projeto-react-santander/App-dio-st
+npm install
+npm run dev
+```
+
+No Windows, os mesmos comandos funcionam no PowerShell. Outros comandos: `npm run build` (checagem de tipos e build), `npm run lint` e `npm run preview`.
+
+## Configuração
+
+O projeto não usa variáveis de ambiente nem credenciais.
+
+## Resultados e Limitações Conhecidas
+
+- **Resultados verificados:** a estrutura de componentes, o HOC e o fluxo de loading descritos acima estão no código.
+- **Limitações conhecidas:**
+  - A "IA" é simulada; os insights não dependem de análise real dos dados e a mensagem de carregamento menciona o Gemini sem que haja chamada a ele.
+  - Não há testes automatizados.
+  - A validação do formulário se limita aos atributos HTML (`required` e `type="number"`); não há regra de negócio, como gastos maiores que a renda.
