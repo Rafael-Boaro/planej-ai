@@ -6,9 +6,11 @@ Aplicação web em React que recebe renda, gastos e objetivo do usuário e exibe
 
 ## Contexto e Problema
 
-O desafio propõe uma interface em que o usuário informa uma simulação financeira (renda, gastos e meta) e recebe sugestões práticas de planejamento geradas por IA generativa. Sobre o projeto base, o foco desta versão foi a organização do front-end: separar a lógica de carregamento e erro da lógica de apresentação, para que a tela principal não fique cheia de condicionais.
+O desafio propõe uma interface em que o usuário informa uma simulação financeira (renda, gastos e meta) e recebe sugestões práticas de planejamento geradas por IA generativa (a especificação conceitual e o prompt original do desafio estão documentados em [dio-educador-financeiro-ia-Santander-bootcamp](https://github.com/Rafael-Boaro/dio-educador-financeiro-ia-Santander-bootcamp)). Sobre o projeto base, o foco desta versão foi a organização do front-end: separar a lógica de carregamento e erro da lógica de apresentação, para que a tela principal não fique cheia de condicionais.
 
 ## Solução Proposta
+
+Os arquivos de código-fonte abaixo ficam em `Projeto-react-santander/App-dio-st/`:
 
 ```text
 Formulário (renda, gastos, objetivo)
@@ -25,7 +27,7 @@ Estado atual do serviço de IA: `generateFinancialInsights` é uma **simulação
 | Problema ou Desafio | Solução Adotada | Resultado / Benefício |
 |---|---|---|
 | Lógica repetida de loading e erro na árvore de renderização | HOC `withAsyncFeedback`, que envolve a lista e renderiza spinner ou mensagem de erro | Tela principal sem condicionais de estado assíncrono |
-| Contrato entre interface e resposta da IA | Tipos em `types/finance.ts` (`FinancialInsight`, `SimulationFormData`, `AsyncStateProps`) | Troca do mock por uma API real sem alterar os componentes |
+| Contrato entre interface e resposta da IA | Tipos em `src/types/finance.ts` (`FinancialInsight`, `SimulationFormData`, `AsyncStateProps`) | Troca do mock por uma API real sem alterar os componentes |
 | Reutilização na exibição dos insights | `InsightCard` apresentacional, que só recebe props, e lista gerada com `.map()` | Cartões consistentes para as categorias `economy`, `investment` e `warning` |
 
 ## Funcionalidades
